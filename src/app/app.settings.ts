@@ -1,8 +1,3 @@
 export class AppSettings {
-
-    public static API_ENDPOINT='http://localhost:8091/api';
-
-    
-
-    
- }
+  static API_ENDPOINT = typeof window === 'undefined' || window.location.hostname === 'localhost' ? 'http://localhost:8091/api' : '/api';
+}

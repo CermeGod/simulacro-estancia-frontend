@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 @Component({ selector:'app-simulacro', standalone:true, imports:[CommonModule, FormsModule, RouterLink], templateUrl:'./simulacro.component.html', styleUrl:'./simulacro.component.css' })
 export class SimulacroComponent implements OnInit {
   datos: any[] = []; estados: any[] = []; reservas: any[] = []; reporte: any[] = [];
-  form: any = {}; a = ''; b = ''; mensaje = ''; error = ''; private api = 'http://localhost:8091';
+  form: any = {}; a = ''; b = ''; mensaje = ''; error = ''; private api = typeof window === 'undefined' || window.location.hostname === 'localhost' ? 'http://localhost:8091' : '';
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {}
   ngOnInit() { this.cargar(); }
   cargarLista(url: string, destino: string) { this.http.get<any[]>(this.api + url).subscribe({ next: x => { (this as any)[destino] = x; this.cd.markForCheck(); }, error: () => { this.error='No se pudo conectar con el backend. Comprueba que esté iniciado y la base de datos esté disponible.'; this.cd.markForCheck(); } }); }
